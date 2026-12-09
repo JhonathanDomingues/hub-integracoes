@@ -1,0 +1,196 @@
+<svg class="rich-terminal" viewBox="0 0 1385 879.5999999999999" xmlns="http://www.w3.org/2000/svg">
+    <!-- Generated with Rich https://www.textualize.io -->
+    <style>
+
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Regular"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Regular.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Regular.woff") format("woff");
+        font-style: normal;
+        font-weight: 400;
+    }
+    @font-face {
+        font-family: "Fira Code";
+        src: local("FiraCode-Bold"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff2/FiraCode-Bold.woff2") format("woff2"),
+                url("https://cdnjs.cloudflare.com/ajax/libs/firacode/6.2.0/woff/FiraCode-Bold.woff") format("woff");
+        font-style: bold;
+        font-weight: 700;
+    }
+
+    .terminal-3686422951-matrix {
+        font-family: Fira Code, monospace;
+        font-size: 20px;
+        line-height: 24.4px;
+        font-variant-east-asian: full-width;
+    }
+
+    .terminal-3686422951-title {
+        font-size: 18px;
+        font-weight: bold;
+        font-family: arial;
+    }
+
+    .terminal-3686422951-r1 { fill: #98a84b;font-weight: bold }
+.terminal-3686422951-r2 { fill: #c5c8c6 }
+.terminal-3686422951-r3 { fill: #f8f8f2 }
+.terminal-3686422951-r4 { fill: #ff4689 }
+.terminal-3686422951-r5 { fill: #e6db74 }
+.terminal-3686422951-r6 { fill: #ae81ff }
+.terminal-3686422951-r7 { fill: #66d9ef }
+    </style>
+
+    <defs>
+    <clipPath id="terminal-3686422951-clip-terminal">
+      <rect x="0" y="0" width="1365.3999999999999" height="828.5999999999999" />
+    </clipPath>
+    <clipPath id="terminal-3686422951-line-0">
+    <rect x="0" y="1.5" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-1">
+    <rect x="0" y="25.9" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-2">
+    <rect x="0" y="50.3" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-3">
+    <rect x="0" y="74.7" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-4">
+    <rect x="0" y="99.1" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-5">
+    <rect x="0" y="123.5" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-6">
+    <rect x="0" y="147.9" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-7">
+    <rect x="0" y="172.3" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-8">
+    <rect x="0" y="196.7" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-9">
+    <rect x="0" y="221.1" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-10">
+    <rect x="0" y="245.5" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-11">
+    <rect x="0" y="269.9" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-12">
+    <rect x="0" y="294.3" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-13">
+    <rect x="0" y="318.7" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-14">
+    <rect x="0" y="343.1" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-15">
+    <rect x="0" y="367.5" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-16">
+    <rect x="0" y="391.9" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-17">
+    <rect x="0" y="416.3" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-18">
+    <rect x="0" y="440.7" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-19">
+    <rect x="0" y="465.1" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-20">
+    <rect x="0" y="489.5" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-21">
+    <rect x="0" y="513.9" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-22">
+    <rect x="0" y="538.3" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-23">
+    <rect x="0" y="562.7" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-24">
+    <rect x="0" y="587.1" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-25">
+    <rect x="0" y="611.5" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-26">
+    <rect x="0" y="635.9" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-27">
+    <rect x="0" y="660.3" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-28">
+    <rect x="0" y="684.7" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-29">
+    <rect x="0" y="709.1" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-30">
+    <rect x="0" y="733.5" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-31">
+    <rect x="0" y="757.9" width="1366.4" height="24.65"/>
+            </clipPath>
+<clipPath id="terminal-3686422951-line-32">
+    <rect x="0" y="782.3" width="1366.4" height="24.65"/>
+            </clipPath>
+    </defs>
+
+    <rect fill="#292929" stroke="rgba(255,255,255,0.35)" stroke-width="1" x="1" y="1" width="1383" height="877.6" rx="8"/><text class="terminal-3686422951-title" fill="#c5c8c6" text-anchor="middle" x="691" y="27">GET&#160;/empresas/{cnpj}:&#160;agregação&#160;de&#160;BrasilAPI,&#160;ViaCEP&#160;e&#160;Open-Meteo</text>
+            <g transform="translate(26,22)">
+            <circle cx="0" cy="0" r="7" fill="#ff5f57"/>
+            <circle cx="22" cy="0" r="7" fill="#febc2e"/>
+            <circle cx="44" cy="0" r="7" fill="#28c840"/>
+            </g>
+        
+    <g transform="translate(9, 41)" clip-path="url(#terminal-3686422951-clip-terminal)">
+    
+    <g class="terminal-3686422951-matrix">
+    <text class="terminal-3686422951-r1" x="0" y="20" textLength="24.4" clip-path="url(#terminal-3686422951-line-0)">$&#160;</text><text class="terminal-3686422951-r1" x="24.4" y="20" textLength="1000.4" clip-path="url(#terminal-3686422951-line-0)">curl&#160;-s&#160;localhost:8001/empresas/12.345.678000195&#160;-H&#160;&#x27;Cache-Control:&#160;no-cache&#x27;&#160;|&#160;jq</text><text class="terminal-3686422951-r2" x="1366.4" y="20" textLength="12.2" clip-path="url(#terminal-3686422951-line-0)">
+</text><text class="terminal-3686422951-r3" x="0" y="44.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-1)">{</text><text class="terminal-3686422951-r2" x="1366.4" y="44.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-1)">
+</text><text class="terminal-3686422951-r4" x="24.4" y="68.8" textLength="73.2" clip-path="url(#terminal-3686422951-line-2)">&quot;cnpj&quot;</text><text class="terminal-3686422951-r3" x="97.6" y="68.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-2)">:</text><text class="terminal-3686422951-r5" x="122" y="68.8" textLength="195.2" clip-path="url(#terminal-3686422951-line-2)">&quot;12345678000195&quot;</text><text class="terminal-3686422951-r3" x="317.2" y="68.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-2)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="68.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-2)">
+</text><text class="terminal-3686422951-r4" x="24.4" y="93.2" textLength="170.8" clip-path="url(#terminal-3686422951-line-3)">&quot;razao_social&quot;</text><text class="terminal-3686422951-r3" x="195.2" y="93.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-3)">:</text><text class="terminal-3686422951-r5" x="219.6" y="93.2" textLength="280.6" clip-path="url(#terminal-3686422951-line-3)">&quot;ROBOTICA&#160;EXEMPLO&#160;LTDA&quot;</text><text class="terminal-3686422951-r3" x="500.2" y="93.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-3)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="93.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-3)">
+</text><text class="terminal-3686422951-r4" x="24.4" y="117.6" textLength="183" clip-path="url(#terminal-3686422951-line-4)">&quot;nome_fantasia&quot;</text><text class="terminal-3686422951-r3" x="207.4" y="117.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-4)">:</text><text class="terminal-3686422951-r5" x="231.8" y="117.6" textLength="97.6" clip-path="url(#terminal-3686422951-line-4)">&quot;ROBOEX&quot;</text><text class="terminal-3686422951-r3" x="329.4" y="117.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-4)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="117.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-4)">
+</text><text class="terminal-3686422951-r4" x="24.4" y="142" textLength="122" clip-path="url(#terminal-3686422951-line-5)">&quot;situacao&quot;</text><text class="terminal-3686422951-r3" x="146.4" y="142" textLength="12.2" clip-path="url(#terminal-3686422951-line-5)">:</text><text class="terminal-3686422951-r5" x="170.8" y="142" textLength="85.4" clip-path="url(#terminal-3686422951-line-5)">&quot;ATIVA&quot;</text><text class="terminal-3686422951-r3" x="256.2" y="142" textLength="12.2" clip-path="url(#terminal-3686422951-line-5)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="142" textLength="12.2" clip-path="url(#terminal-3686422951-line-5)">
+</text><text class="terminal-3686422951-r4" x="24.4" y="166.4" textLength="122" clip-path="url(#terminal-3686422951-line-6)">&quot;endereco&quot;</text><text class="terminal-3686422951-r3" x="146.4" y="166.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-6)">:</text><text class="terminal-3686422951-r3" x="170.8" y="166.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-6)">{</text><text class="terminal-3686422951-r2" x="1366.4" y="166.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-6)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="190.8" textLength="61" clip-path="url(#terminal-3686422951-line-7)">&quot;cep&quot;</text><text class="terminal-3686422951-r3" x="109.8" y="190.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-7)">:</text><text class="terminal-3686422951-r5" x="134.2" y="190.8" textLength="122" clip-path="url(#terminal-3686422951-line-7)">&quot;01310100&quot;</text><text class="terminal-3686422951-r3" x="256.2" y="190.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-7)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="190.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-7)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="215.2" textLength="146.4" clip-path="url(#terminal-3686422951-line-8)">&quot;logradouro&quot;</text><text class="terminal-3686422951-r3" x="195.2" y="215.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-8)">:</text><text class="terminal-3686422951-r5" x="219.6" y="215.2" textLength="219.6" clip-path="url(#terminal-3686422951-line-8)">&quot;Avenida&#160;Paulista&quot;</text><text class="terminal-3686422951-r3" x="439.2" y="215.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-8)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="215.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-8)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="239.6" textLength="97.6" clip-path="url(#terminal-3686422951-line-9)">&quot;bairro&quot;</text><text class="terminal-3686422951-r3" x="146.4" y="239.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-9)">:</text><text class="terminal-3686422951-r5" x="170.8" y="239.6" textLength="146.4" clip-path="url(#terminal-3686422951-line-9)">&quot;Bela&#160;Vista&quot;</text><text class="terminal-3686422951-r3" x="317.2" y="239.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-9)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="239.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-9)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="264" textLength="134.2" clip-path="url(#terminal-3686422951-line-10)">&quot;municipio&quot;</text><text class="terminal-3686422951-r3" x="183" y="264" textLength="12.2" clip-path="url(#terminal-3686422951-line-10)">:</text><text class="terminal-3686422951-r5" x="207.4" y="264" textLength="134.2" clip-path="url(#terminal-3686422951-line-10)">&quot;São&#160;Paulo&quot;</text><text class="terminal-3686422951-r3" x="341.6" y="264" textLength="12.2" clip-path="url(#terminal-3686422951-line-10)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="264" textLength="12.2" clip-path="url(#terminal-3686422951-line-10)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="288.4" textLength="48.8" clip-path="url(#terminal-3686422951-line-11)">&quot;uf&quot;</text><text class="terminal-3686422951-r3" x="97.6" y="288.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-11)">:</text><text class="terminal-3686422951-r5" x="122" y="288.4" textLength="48.8" clip-path="url(#terminal-3686422951-line-11)">&quot;SP&quot;</text><text class="terminal-3686422951-r3" x="170.8" y="288.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-11)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="288.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-11)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="312.8" textLength="122" clip-path="url(#terminal-3686422951-line-12)">&quot;latitude&quot;</text><text class="terminal-3686422951-r3" x="170.8" y="312.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-12)">:</text><text class="terminal-3686422951-r6" x="195.2" y="312.8" textLength="97.6" clip-path="url(#terminal-3686422951-line-12)">-23.5613</text><text class="terminal-3686422951-r3" x="292.8" y="312.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-12)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="312.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-12)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="337.2" textLength="134.2" clip-path="url(#terminal-3686422951-line-13)">&quot;longitude&quot;</text><text class="terminal-3686422951-r3" x="183" y="337.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-13)">:</text><text class="terminal-3686422951-r6" x="207.4" y="337.2" textLength="97.6" clip-path="url(#terminal-3686422951-line-13)">-46.6565</text><text class="terminal-3686422951-r3" x="305" y="337.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-13)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="337.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-13)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="361.6" textLength="85.4" clip-path="url(#terminal-3686422951-line-14)">&quot;fonte&quot;</text><text class="terminal-3686422951-r3" x="134.2" y="361.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-14)">:</text><text class="terminal-3686422951-r5" x="158.6" y="361.6" textLength="183" clip-path="url(#terminal-3686422951-line-14)">&quot;brasilapi:cep&quot;</text><text class="terminal-3686422951-r3" x="341.6" y="361.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-14)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="361.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-14)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="386" textLength="97.6" clip-path="url(#terminal-3686422951-line-15)">&quot;numero&quot;</text><text class="terminal-3686422951-r3" x="146.4" y="386" textLength="12.2" clip-path="url(#terminal-3686422951-line-15)">:</text><text class="terminal-3686422951-r5" x="170.8" y="386" textLength="73.2" clip-path="url(#terminal-3686422951-line-15)">&quot;1000&quot;</text><text class="terminal-3686422951-r3" x="244" y="386" textLength="12.2" clip-path="url(#terminal-3686422951-line-15)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="386" textLength="12.2" clip-path="url(#terminal-3686422951-line-15)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="410.4" textLength="158.6" clip-path="url(#terminal-3686422951-line-16)">&quot;complemento&quot;</text><text class="terminal-3686422951-r3" x="207.4" y="410.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-16)">:</text><text class="terminal-3686422951-r5" x="231.8" y="410.4" textLength="122" clip-path="url(#terminal-3686422951-line-16)">&quot;ANDAR&#160;10&quot;</text><text class="terminal-3686422951-r2" x="1366.4" y="410.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-16)">
+</text><text class="terminal-3686422951-r3" x="24.4" y="434.8" textLength="24.4" clip-path="url(#terminal-3686422951-line-17)">},</text><text class="terminal-3686422951-r2" x="1366.4" y="434.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-17)">
+</text><text class="terminal-3686422951-r4" x="24.4" y="459.2" textLength="85.4" clip-path="url(#terminal-3686422951-line-18)">&quot;clima&quot;</text><text class="terminal-3686422951-r3" x="109.8" y="459.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-18)">:</text><text class="terminal-3686422951-r3" x="134.2" y="459.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-18)">{</text><text class="terminal-3686422951-r2" x="1366.4" y="459.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-18)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="483.6" textLength="183" clip-path="url(#terminal-3686422951-line-19)">&quot;temperatura_c&quot;</text><text class="terminal-3686422951-r3" x="231.8" y="483.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-19)">:</text><text class="terminal-3686422951-r6" x="256.2" y="483.6" textLength="48.8" clip-path="url(#terminal-3686422951-line-19)">26.9</text><text class="terminal-3686422951-r3" x="305" y="483.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-19)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="483.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-19)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="508" textLength="134.2" clip-path="url(#terminal-3686422951-line-20)">&quot;vento_kmh&quot;</text><text class="terminal-3686422951-r3" x="183" y="508" textLength="12.2" clip-path="url(#terminal-3686422951-line-20)">:</text><text class="terminal-3686422951-r6" x="207.4" y="508" textLength="48.8" clip-path="url(#terminal-3686422951-line-20)">10.0</text><text class="terminal-3686422951-r3" x="256.2" y="508" textLength="12.2" clip-path="url(#terminal-3686422951-line-20)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="508" textLength="12.2" clip-path="url(#terminal-3686422951-line-20)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="532.4" textLength="170.8" clip-path="url(#terminal-3686422951-line-21)">&quot;codigo_tempo&quot;</text><text class="terminal-3686422951-r3" x="219.6" y="532.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-21)">:</text><text class="terminal-3686422951-r6" x="244" y="532.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-21)">1</text><text class="terminal-3686422951-r3" x="256.2" y="532.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-21)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="532.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-21)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="556.8" textLength="134.2" clip-path="url(#terminal-3686422951-line-22)">&quot;descricao&quot;</text><text class="terminal-3686422951-r3" x="183" y="556.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-22)">:</text><text class="terminal-3686422951-r5" x="207.4" y="556.8" textLength="305" clip-path="url(#terminal-3686422951-line-22)">&quot;predominantemente&#160;limpo&quot;</text><text class="terminal-3686422951-r3" x="512.4" y="556.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-22)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="556.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-22)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="581.2" textLength="109.8" clip-path="url(#terminal-3686422951-line-23)">&quot;horario&quot;</text><text class="terminal-3686422951-r3" x="158.6" y="581.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-23)">:</text><text class="terminal-3686422951-r5" x="183" y="581.2" textLength="219.6" clip-path="url(#terminal-3686422951-line-23)">&quot;2026-12-09T15:00&quot;</text><text class="terminal-3686422951-r3" x="402.6" y="581.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-23)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="581.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-23)">
+</text><text class="terminal-3686422951-r4" x="48.8" y="605.6" textLength="85.4" clip-path="url(#terminal-3686422951-line-24)">&quot;fonte&quot;</text><text class="terminal-3686422951-r3" x="134.2" y="605.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-24)">:</text><text class="terminal-3686422951-r5" x="158.6" y="605.6" textLength="146.4" clip-path="url(#terminal-3686422951-line-24)">&quot;open-meteo&quot;</text><text class="terminal-3686422951-r2" x="1366.4" y="605.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-24)">
+</text><text class="terminal-3686422951-r3" x="24.4" y="630" textLength="24.4" clip-path="url(#terminal-3686422951-line-25)">},</text><text class="terminal-3686422951-r2" x="1366.4" y="630" textLength="12.2" clip-path="url(#terminal-3686422951-line-25)">
+</text><text class="terminal-3686422951-r4" x="24.4" y="654.4" textLength="97.6" clip-path="url(#terminal-3686422951-line-26)">&quot;fontes&quot;</text><text class="terminal-3686422951-r3" x="122" y="654.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-26)">:</text><text class="terminal-3686422951-r3" x="146.4" y="654.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-26)">[</text><text class="terminal-3686422951-r2" x="1366.4" y="654.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-26)">
+</text><text class="terminal-3686422951-r5" x="48.8" y="678.8" textLength="195.2" clip-path="url(#terminal-3686422951-line-27)">&quot;brasilapi:cnpj&quot;</text><text class="terminal-3686422951-r3" x="244" y="678.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-27)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="678.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-27)">
+</text><text class="terminal-3686422951-r5" x="48.8" y="703.2" textLength="183" clip-path="url(#terminal-3686422951-line-28)">&quot;brasilapi:cep&quot;</text><text class="terminal-3686422951-r3" x="231.8" y="703.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-28)">,</text><text class="terminal-3686422951-r2" x="1366.4" y="703.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-28)">
+</text><text class="terminal-3686422951-r5" x="48.8" y="727.6" textLength="146.4" clip-path="url(#terminal-3686422951-line-29)">&quot;open-meteo&quot;</text><text class="terminal-3686422951-r2" x="1366.4" y="727.6" textLength="12.2" clip-path="url(#terminal-3686422951-line-29)">
+</text><text class="terminal-3686422951-r3" x="24.4" y="752" textLength="24.4" clip-path="url(#terminal-3686422951-line-30)">],</text><text class="terminal-3686422951-r2" x="1366.4" y="752" textLength="12.2" clip-path="url(#terminal-3686422951-line-30)">
+</text><text class="terminal-3686422951-r4" x="24.4" y="776.4" textLength="85.4" clip-path="url(#terminal-3686422951-line-31)">&quot;erros&quot;</text><text class="terminal-3686422951-r3" x="109.8" y="776.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-31)">:</text><text class="terminal-3686422951-r3" x="134.2" y="776.4" textLength="36.6" clip-path="url(#terminal-3686422951-line-31)">[],</text><text class="terminal-3686422951-r2" x="1366.4" y="776.4" textLength="12.2" clip-path="url(#terminal-3686422951-line-31)">
+</text><text class="terminal-3686422951-r4" x="24.4" y="800.8" textLength="109.8" clip-path="url(#terminal-3686422951-line-32)">&quot;parcial&quot;</text><text class="terminal-3686422951-r3" x="134.2" y="800.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-32)">:</text><text class="terminal-3686422951-r7" x="158.6" y="800.8" textLength="61" clip-path="url(#terminal-3686422951-line-32)">false</text><text class="terminal-3686422951-r2" x="1366.4" y="800.8" textLength="12.2" clip-path="url(#terminal-3686422951-line-32)">
+</text><text class="terminal-3686422951-r3" x="0" y="825.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-33)">}</text><text class="terminal-3686422951-r2" x="1366.4" y="825.2" textLength="12.2" clip-path="url(#terminal-3686422951-line-33)">
+</text>
+    </g>
+    </g>
+</svg>

@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# Go
+/go/hub
+*.test
+# execução local (scripts/local.sh) e benchmark
+.local/
+bench/resultados/*.log
+.env

@@ -1,0 +1,114 @@
+# Rotas de eventos do hub de integrações.
+#
+# Este arquivo é lido pelas DUAS implementações (python/ e go/) e faz parte do
+# contrato: o mesmo evento, com este arquivo, precisa gerar as mesmas entregas.
+#
+# Valores no formato ${VAR} ou ${VAR:-padrão} são expandidos a partir das
+# variáveis de ambiente no carregamento.
+versao: 1
+
+# Origens que podem enviar eventos para POST /eventos/{origem}.
+origens:
+  painel-robos:
+    descricao: Painel de robôs de coleta (RPA); avisa o fim de cada execução.
+    assinatura:
+      tipo: hmac-sha256          # HMAC-SHA256 hex do corpo bruto
+      header: X-Signature        # o painel manda hex puro; "sha256=<hex>" também é aceito
+      segredo_env: PAINEL_WEBHOOK_SECRET
+    # Sem Idempotency-Key, usa este header como chave de idempotência. O painel
+    # repete o mesmo X-Delivery-Id em todas as tentativas de reentrega.
+    header_idempotencia: X-Delivery-Id
+  sistema-legado:
+    descricao: Exemplo de origem interna sem assinatura (rede confiável).
+
+# Destinos de entrega. Hoje só existe o conector "webhook" (POST JSON).
+destinos:
+  chat-notificacoes:
+    tipo: webhook
+    url: ${NOTIFY_WEBHOOK_URL:-http://localhost:9000/webhook/chat}
+    timeout_ms: 2000
+  auditoria:
+    tipo: webhook
+    url: ${AUDITORIA_WEBHOOK_URL:-http://localhost:9000/webhook/auditoria}
+    timeout_ms: 2000
+
+# Formato do evento do painel-robos (painel-robos/server/src/webhook.ts):
+#   {"event": "run.finished", "delivery_id": "...", "sent_at": "...",
+#    "run": {"id", "robot_id", "robot_nome", "status" (success|failed|cancelled),
+#            "trigger", "params", "attempts", "items_collected", "error",
+#            "created_at", "started_at", "finished_at", "duration_ms", "logs_tail"}}
+#
+# Rotas: casam por origem + evento (e, opcionalmente, um filtro de igualdade)
+# e definem como o corpo do evento vira o corpo da entrega.
+#
+# Cada item de "mapeamento" escreve um campo de saída ("para", dot-path) a partir de:
+#   de:       dot-path no evento de entrada
+#   valor:    constante
+#   template: string com marcadores {dot.path}
+# e aceita "transformar": upper | lower | data (com "formato" estilo strftime:
+# %Y %m %d %H %M %S) e "padrao" (usado quando o valor de origem não existe).
+rotas:
+  - nome: robos-fim-execucao-chat
+    origem: painel-robos
+    evento: run.finished
+    destinos: [chat-notificacoes]
+    mapeamento:
+      - para: text
+        template: "Robô {run.robot_nome} terminou com status {run.status} ({run.items_collected} itens)"
+
+  - nome: robos-fim-execucao-auditoria
+    origem: painel-robos
+    evento: run.finished
+    destinos: [auditoria]
+    mapeamento:
+      - para: tipo
+        valor: execucao_robo
+      - de: run.id
+        para: execucao.id
+      - de: delivery_id
+        para: execucao.entrega_id
+      - de: run.robot_nome
+        para: execucao.robo
+        transformar: upper
+      - de: run.status
+        para: execucao.status
+        transformar: lower
+      - de: run.items_collected
+        para: execucao.itens
+        padrao: 0
+      - de: run.duration_ms
+        para: execucao.duracao_ms
+      - de: run.started_at
+        para: execucao.inicio
+        transformar: data
+        formato: "%d/%m/%Y %H:%M:%S"
+      - de: run.finished_at
+        para: execucao.fim
+        transformar: data
+        formato: "%d/%m/%Y %H:%M:%S"
+      - de: run.error
+        para: execucao.erro
+        padrao: null
+
+  - nome: robos-falha-alerta
+    origem: painel-robos
+    evento: run.finished
+    filtro:
+      run.status: failed
+    destinos: [chat-notificacoes]
+    mapeamento:
+      - para: text
+        template: "ALERTA: {run.robot_nome} falhou: {run.error}"
+
+  - nome: legado-pedido-criado
+    origem: sistema-legado
+    evento: pedido.criado
+    destinos: [auditoria]
+    mapeamento:
+      - para: tipo
+        valor: pedido
+      - de: pedido.numero
+        para: pedido.id
+      - de: cliente.nome
+        para: pedido.cliente
+        transformar: upper

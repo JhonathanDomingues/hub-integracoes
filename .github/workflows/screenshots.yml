@@ -1,0 +1,46 @@
+name: Imagens do README
+# Regera os SVGs de terminal, o print do Swagger e (opcionalmente) o benchmark,
+# e publica tudo como artefato para revisão antes de commitar.
+on:
+  workflow_dispatch:
+    inputs:
+      benchmark:
+        description: "Rodar também o benchmark (cerca de 2 minutos)"
+        type: boolean
+        default: false
+
+jobs:
+  imagens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+          cache-dependency-path: go/go.sum
+      - name: Dependências
+        run: |
+          pip install -r python/requirements.txt rich matplotlib playwright
+          python -m playwright install --with-deps chromium
+      - name: Sobe mock, hub-py e hub-go
+        run: PYTHON=python scripts/local.sh up
+      - name: SVGs de terminal
+        run: python scripts/render_terminal.py
+      - name: Swagger
+        run: python scripts/screenshot_swagger.py http://127.0.0.1:8001/docs
+      - name: Benchmark
+        if: ${{ inputs.benchmark }}
+        run: |
+          scripts/local.sh down
+          PYTHON=python bench/run_bench.sh
+          PYTHON=python python bench/plot.py
+      - name: Derruba os processos
+        if: always()
+        run: scripts/local.sh down
+      - uses: actions/upload-artifact@v4
+        with:
+          name: imagens-readme
+          path: docs/

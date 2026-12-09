@@ -1,0 +1,63 @@
+# Sobe as duas implementações lado a lado, contra o mock das APIs externas.
+#   docker compose up --build
+#   hub-py  -> http://localhost:8001/docs
+#   hub-go  -> http://localhost:8002/docs
+#   mock    -> http://localhost:9000
+x-hub-env: &hub-env
+  BRASILAPI_URL: http://mock-server:9000/brasilapi/api
+  VIACEP_URL: http://mock-server:9000/viacep/ws
+  OPENMETEO_URL: http://mock-server:9000/openmeteo/v1
+  NOTIFY_WEBHOOK_URL: http://mock-server:9000/webhook/chat
+  AUDITORIA_WEBHOOK_URL: http://mock-server:9000/webhook/auditoria
+  PAINEL_WEBHOOK_SECRET: ${PAINEL_WEBHOOK_SECRET:-segredo-de-teste}
+  CONECTOR_TIMEOUT_MS: "1000"
+  BREAKER_COOLDOWN_MS: "2000"   # curto para a demonstração; em produção, dezenas de segundos
+  STORE: postgres
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: hub
+      POSTGRES_PASSWORD: hub
+      POSTGRES_DB: hub_py
+    volumes:
+      - ./deploy/postgres-init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hub -d hub_py"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mock-server:
+    build: ./mock-server
+    ports: ["9000:9000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:9000/health')"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  hub-py:
+    build:
+      context: .
+      dockerfile: python/Dockerfile
+    environment:
+      <<: *hub-env
+      DATABASE_URL: postgresql://hub:hub@postgres:5432/hub_py
+    ports: ["8001:8001"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      mock-server: { condition: service_healthy }
+
+  hub-go:
+    build:
+      context: .
+      dockerfile: go/Dockerfile
+    environment:
+      <<: *hub-env
+      DATABASE_URL: postgres://hub:hub@postgres:5432/hub_go
+    ports: ["8002:8002"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      mock-server: { condition: service_healthy }

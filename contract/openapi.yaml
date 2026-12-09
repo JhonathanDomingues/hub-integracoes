@@ -1,0 +1,479 @@
+openapi: 3.1.0
+info:
+  title: Hub de Integrações
+  version: 1.0.0
+  description: |
+    Integrador entre APIs públicas brasileiras e webhooks.
+
+    Existem **duas implementações** deste mesmo contrato, uma em Python (FastAPI)
+    e outra em Go (net/http). A suíte `contract-tests/` roda sem alterações contra
+    qualquer uma delas.
+
+    Convenções:
+    - Erros sempre têm o formato `{"erro": "<codigo>", "mensagem": "<texto>"}`.
+    - Todas as respostas devolvem `X-Request-ID` (o do cliente, se enviado).
+    - `Cache-Control: no-cache` na requisição ignora o cache de leitura.
+  license:
+    name: MIT
+servers:
+  - url: http://localhost:8001
+    description: Implementação Python
+  - url: http://localhost:8002
+    description: Implementação Go
+tags:
+  - name: consultas
+    description: Agregação e consultas a APIs públicas
+  - name: eventos
+    description: Roteamento de eventos para webhooks
+  - name: operação
+    description: Saúde, métricas, circuit breakers e DLQ
+
+paths:
+  /empresas/{cnpj}:
+    get:
+      tags: [consultas]
+      summary: Dados unificados de uma empresa
+      description: |
+        Valida o CNPJ (numérico ou alfanumérico, com dígitos verificadores),
+        consulta a BrasilAPI e depois, em paralelo, o CEP na BrasilAPI e na ViaCEP
+        (o primeiro que responder com sucesso vence) e o clima na Open-Meteo
+        pelas coordenadas do CEP, quando houver.
+
+        Falhas das fontes secundárias **não** derrubam a resposta: os blocos
+        afetados vêm como `null` (ou do CNPJ, no caso do endereço), a falha é
+        listada em `erros` e `parcial` vira `true`.
+      parameters:
+        - name: cnpj
+          in: path
+          required: true
+          description: 14 caracteres; aceita pontos e hífen (sem barra).
+          schema: { type: string, example: "12345678000195" }
+        - $ref: "#/components/parameters/CacheControl"
+      responses:
+        "200":
+          description: Empresa encontrada (possivelmente com dados parciais)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Empresa" }
+        "400": { $ref: "#/components/responses/Erro400" }
+        "404": { $ref: "#/components/responses/Erro404" }
+        "503": { $ref: "#/components/responses/FonteIndisponivel" }
+
+  /cep/{cep}:
+    get:
+      tags: [consultas]
+      summary: Endereço de um CEP (BrasilAPI e ViaCEP em paralelo, com fallback)
+      parameters:
+        - name: cep
+          in: path
+          required: true
+          schema: { type: string, example: "01310-100" }
+        - $ref: "#/components/parameters/CacheControl"
+      responses:
+        "200":
+          description: Endereço
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Endereco" }
+        "400": { $ref: "#/components/responses/Erro400" }
+        "404": { $ref: "#/components/responses/Erro404" }
+        "503": { $ref: "#/components/responses/FonteIndisponivel" }
+
+  /feriados/{ano}:
+    get:
+      tags: [consultas]
+      summary: Feriados nacionais do ano (BrasilAPI)
+      parameters:
+        - name: ano
+          in: path
+          required: true
+          schema: { type: string, example: "2026" }
+        - $ref: "#/components/parameters/CacheControl"
+      responses:
+        "200":
+          description: Lista de feriados
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Feriados" }
+        "400": { $ref: "#/components/responses/Erro400" }
+        "503": { $ref: "#/components/responses/FonteIndisponivel" }
+
+  /eventos/{origem}:
+    post:
+      tags: [eventos]
+      summary: Recebe um evento e entrega aos destinos das rotas que casarem
+      description: |
+        As rotas vêm de `contract/routes.yaml`. A entrega é síncrona, com retry
+        e circuit breaker por destino; o que esgotar as tentativas vai para a DLQ.
+
+        Origens com `assinatura` exigem `X-Signature` = HMAC-SHA256 hex do corpo
+        bruto (aceita o prefixo `sha256=`).
+
+        Com `Idempotency-Key`, repetir a chave com o mesmo corpo devolve a mesma
+        resposta (header `Idempotency-Replayed: true`) e **não** reentrega. Origens
+        com `header_idempotencia` (o painel-robos usa `X-Delivery-Id`) têm esse
+        header como chave quando `Idempotency-Key` não vem.
+      parameters:
+        - name: origem
+          in: path
+          required: true
+          schema: { type: string, example: painel-robos }
+        - name: X-Signature
+          in: header
+          required: false
+          schema: { type: string }
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema: { type: string, maxLength: 200 }
+        - name: X-Delivery-Id
+          in: header
+          required: false
+          description: Chave de idempotência alternativa (origem painel-robos).
+          schema: { type: string, maxLength: 200 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Evento" }
+            example:
+              event: run.finished
+              delivery_id: 6f1c2b8e-2f0a-4d47-9a51-0c7d1e5b9a10
+              sent_at: "2026-12-09T11:05:31.002Z"
+              run:
+                id: run-2026-12-09-001
+                robot_id: rb-coletor
+                robot_nome: Coletor Diário
+                status: success
+                trigger: schedule
+                attempts: 1
+                items_collected: 42
+                error: null
+                started_at: "2026-12-09T11:00:00.000Z"
+                finished_at: "2026-12-09T11:05:30.000Z"
+                duration_ms: 330000
+      responses:
+        "200":
+          description: Evento processado (veja o status de cada entrega)
+          headers:
+            Idempotency-Replayed:
+              schema: { type: string, enum: ["true"] }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ResultadoEvento" }
+        "400": { $ref: "#/components/responses/Erro400" }
+        "401": { $ref: "#/components/responses/Erro401" }
+        "404": { $ref: "#/components/responses/Erro404" }
+        "409":
+          description: Já existe uma requisição em andamento com esta Idempotency-Key
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Erro" }
+        "413":
+          description: Corpo maior que 256 KiB
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Erro" }
+        "422":
+          description: Idempotency-Key reutilizada com corpo diferente
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Erro" }
+
+  /dlq:
+    get:
+      tags: [operação]
+      summary: Lista as entregas na dead-letter queue
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema: { type: string, enum: [pendente, reprocessado, todos], default: todos }
+      responses:
+        "200":
+          description: Itens da DLQ (mais antigos primeiro)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [itens]
+                properties:
+                  itens:
+                    type: array
+                    items: { $ref: "#/components/schemas/ItemDLQ" }
+
+  /dlq/{id}/retry:
+    post:
+      tags: [operação]
+      summary: Reentrega um item da DLQ
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Reentregue com sucesso
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ItemDLQ" }
+        "404": { $ref: "#/components/responses/Erro404" }
+        "409":
+          description: Item já reprocessado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Erro" }
+        "502":
+          description: A reentrega falhou de novo (o item continua pendente)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Erro" }
+
+  /status/conectores:
+    get:
+      tags: [operação]
+      summary: Estado do circuit breaker de cada conector
+      responses:
+        "200":
+          description: Conectores em ordem alfabética
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [conectores]
+                properties:
+                  conectores:
+                    type: array
+                    items: { $ref: "#/components/schemas/StatusConector" }
+
+  /status/conectores/{nome}/reset:
+    post:
+      tags: [operação]
+      summary: Fecha manualmente o circuit breaker de um conector
+      description: Uso operacional, depois de confirmar que o serviço externo voltou.
+      parameters:
+        - name: nome
+          in: path
+          required: true
+          schema: { type: string, example: brasilapi }
+      responses:
+        "200":
+          description: Breaker fechado
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StatusConector" }
+        "404": { $ref: "#/components/responses/Erro404" }
+
+  /health:
+    get:
+      tags: [operação]
+      summary: Saúde do serviço
+      responses:
+        "200":
+          description: Saudável
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Saude" }
+        "503":
+          description: Store indisponível
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Saude" }
+
+  /metrics:
+    get:
+      tags: [operação]
+      summary: Métricas no formato texto do Prometheus
+      responses:
+        "200":
+          description: Métricas
+          content:
+            text/plain:
+              schema: { type: string }
+
+components:
+  parameters:
+    CacheControl:
+      name: Cache-Control
+      in: header
+      required: false
+      description: "`no-cache` ignora o cache de leitura (a resposta nova ainda é guardada)."
+      schema: { type: string, example: no-cache }
+
+  responses:
+    Erro400:
+      description: Entrada inválida (`cnpj_invalido`, `cep_invalido`, `ano_invalido`, `evento_invalido`)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Erro" }
+    Erro401:
+      description: Assinatura ausente ou inválida (`assinatura_ausente`, `assinatura_invalida`)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Erro" }
+    Erro404:
+      description: Recurso não encontrado (`cnpj_nao_encontrado`, `cep_nao_encontrado`, `origem_desconhecida`, `dlq_item_nao_encontrado`, `conector_desconhecido`, `nao_encontrado`)
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Erro" }
+    FonteIndisponivel:
+      description: A fonte principal está indisponível (`fonte_indisponivel`). Com o breaker aberto, há `Retry-After`.
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Erro" }
+
+  schemas:
+    Erro:
+      type: object
+      required: [erro, mensagem]
+      properties:
+        erro: { type: string, example: cnpj_invalido }
+        mensagem: { type: string }
+        fonte: { type: string, description: "Só em fonte_indisponivel" }
+        motivo:
+          type: string
+          description: "Só em fonte_indisponivel"
+          enum: [timeout, conexao, circuito_aberto, resposta_invalida, http_429, http_500, http_502, http_503, http_504]
+
+    Empresa:
+      type: object
+      required: [cnpj, razao_social, nome_fantasia, situacao, endereco, clima, fontes, erros, parcial]
+      properties:
+        cnpj: { type: string, example: "12345678000195" }
+        razao_social: { type: string }
+        nome_fantasia: { type: [string, "null"] }
+        situacao: { type: string, example: ATIVA }
+        endereco: { $ref: "#/components/schemas/Endereco" }
+        clima:
+          oneOf:
+            - $ref: "#/components/schemas/Clima"
+            - type: "null"
+        fontes:
+          type: array
+          description: Fontes que contribuíram para a resposta, na ordem de uso.
+          items:
+            type: string
+            enum: ["brasilapi:cnpj", "brasilapi:cep", "viacep", "open-meteo"]
+        erros:
+          type: array
+          items: { $ref: "#/components/schemas/ErroFonte" }
+        parcial:
+          type: boolean
+          description: true quando alguma fonte secundária falhou (ver `erros`).
+
+    Endereco:
+      type: object
+      required: [cep, logradouro, bairro, municipio, uf, latitude, longitude, fonte]
+      properties:
+        cep: { type: [string, "null"], example: "01310100" }
+        logradouro: { type: [string, "null"] }
+        numero: { type: [string, "null"], description: "Só em /empresas" }
+        complemento: { type: [string, "null"], description: "Só em /empresas" }
+        bairro: { type: [string, "null"] }
+        municipio: { type: [string, "null"] }
+        uf: { type: [string, "null"] }
+        latitude: { type: [number, "null"] }
+        longitude: { type: [number, "null"] }
+        fonte:
+          type: string
+          enum: ["brasilapi:cep", "viacep", "brasilapi:cnpj"]
+
+    Clima:
+      type: object
+      required: [temperatura_c, vento_kmh, codigo_tempo, descricao, horario, fonte]
+      properties:
+        temperatura_c: { type: number }
+        vento_kmh: { type: number }
+        codigo_tempo: { type: integer, description: Código WMO }
+        descricao: { type: string, example: parcialmente nublado }
+        horario: { type: string, example: "2026-12-09T15:00" }
+        fonte: { type: string, enum: [open-meteo] }
+
+    ErroFonte:
+      type: object
+      required: [fonte, motivo]
+      properties:
+        fonte: { type: string, example: "brasilapi:cep" }
+        motivo: { type: string, example: http_500 }
+
+    Feriados:
+      type: object
+      required: [ano, feriados, fonte]
+      properties:
+        ano: { type: integer }
+        fonte: { type: string, enum: [brasilapi] }
+        feriados:
+          type: array
+          items:
+            type: object
+            required: [data, nome, tipo]
+            properties:
+              data: { type: string, format: date }
+              nome: { type: string }
+              tipo: { type: string }
+
+    Evento:
+      type: object
+      required: [event]
+      additionalProperties: true
+      properties:
+        event: { type: string, example: run.finished }
+
+    ResultadoEvento:
+      type: object
+      required: [evento_id, origem, evento, entregas]
+      properties:
+        evento_id: { type: string, format: uuid }
+        origem: { type: string }
+        evento: { type: string }
+        entregas:
+          type: array
+          description: Uma por par (rota, destino), na ordem do routes.yaml.
+          items: { $ref: "#/components/schemas/Entrega" }
+
+    Entrega:
+      type: object
+      required: [rota, destino, status, tentativas, dlq_id, erro]
+      properties:
+        rota: { type: string }
+        destino: { type: string }
+        status: { type: string, enum: [entregue, dlq, erro_mapeamento] }
+        tentativas: { type: integer }
+        dlq_id: { type: [string, "null"] }
+        erro: { type: [string, "null"] }
+
+    ItemDLQ:
+      type: object
+      required: [id, evento_id, origem, evento, rota, destino, payload, tentativas, ultimo_erro, status, criado_em, atualizado_em]
+      properties:
+        id: { type: string }
+        evento_id: { type: string }
+        origem: { type: string }
+        evento: { type: string }
+        rota: { type: string }
+        destino: { type: string }
+        payload: { type: object, description: Corpo já mapeado que seria entregue }
+        tentativas: { type: integer, description: Total acumulado de tentativas }
+        ultimo_erro: { type: [string, "null"] }
+        status: { type: string, enum: [pendente, reprocessado] }
+        criado_em: { type: string, format: date-time }
+        atualizado_em: { type: string, format: date-time }
+
+    StatusConector:
+      type: object
+      required: [nome, estado, falhas_consecutivas, limite_falhas, cooldown_ms, aberto_ate]
+      properties:
+        nome: { type: string, example: brasilapi }
+        estado: { type: string, enum: [closed, open, half-open] }
+        falhas_consecutivas: { type: integer }
+        limite_falhas: { type: integer }
+        cooldown_ms: { type: integer }
+        aberto_ate: { type: [string, "null"], format: date-time }
+
+    Saude:
+      type: object
+      required: [status, implementacao, store]
+      properties:
+        status: { type: string, enum: [ok, degradado] }
+        implementacao: { type: string, enum: [python, go] }
+        store: { type: string, enum: [memory, postgres] }
