@@ -22,7 +22,7 @@ services:
       POSTGRES_PASSWORD: hub
       POSTGRES_DB: hub_py
     volumes:
-      - ./deploy/postgres-init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro
+      - ./deploy/postgres-init.sql:/docker-entrypoint-initdb.d/10-init.sql:ro,z   # z: relabel para SELinux (Fedora/podman)
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U hub -d hub_py"]
       interval: 2s
